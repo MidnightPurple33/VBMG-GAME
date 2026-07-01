@@ -1,0 +1,27 @@
+{
+  "version": "0.5.0",
+  "browser": {
+    "contracts": 6,
+    "roles": 4,
+    "crises": 10,
+    "documents": 12,
+    "rules": 20,
+    "visitorArchetypes": 25
+  },
+  "unity": {
+    "coreScripts": 8,
+    "editModeTests": 2,
+    "networkTransport": "not implemented"
+  },
+  "rules_target": 30,
+  "document_types_target": 20,
+  "visitor_archetypes_target": 33,
+  "crises_target": 14,
+  "new_systems": [
+    "shift_phases",
+    "teamwork",
+    "directives",
+    "incident_response",
+    "qa_panel"
+  ]
+}

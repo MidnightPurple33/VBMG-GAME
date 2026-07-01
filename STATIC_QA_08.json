@@ -1,0 +1,12 @@
+{
+  "version": "0.8.0",
+  "files_total": 91,
+  "csharp_files": 71,
+  "checks_total": 149,
+  "passed_total": 149,
+  "failed": [],
+  "unity_runtime_verified": false,
+  "windows_build_verified": false,
+  "real_network_verified": false,
+  "readme_updated": true
+}

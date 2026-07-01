@@ -1,0 +1,2 @@
+using UnityEngine;
+namespace Vbmg.InSet.Gameplay { [RequireComponent(typeof(Rigidbody))] public sealed class PhysicalDocument:MonoBehaviour { [SerializeField] string documentId="document"; [SerializeField] bool wet; [SerializeField] bool damaged; public string DocumentId=>documentId; public bool Wet=>wet; public bool Damaged=>damaged; public void SetWet(bool value){wet=value;} public void Damage(){damaged=true;} } }

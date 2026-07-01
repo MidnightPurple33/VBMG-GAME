@@ -1,0 +1,1 @@
+namespace Vbmg.InSet.Core { public enum DecisionType { Approve, Deny, SendAway, SetComplete, KeyCertified, PlusMinus, Think, NothingHappens, Seven } }

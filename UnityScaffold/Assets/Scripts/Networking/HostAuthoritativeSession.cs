@@ -1,0 +1,3 @@
+using System;
+using Vbmg.InSet.Core;
+namespace Vbmg.InSet.Networking { public sealed class HostAuthoritativeSession { readonly INetworkAuthority authority; public ShiftState State { get; } = new(); public HostAuthoritativeSession(INetworkAuthority authority){this.authority=authority??throw new ArgumentNullException(nameof(authority));} public bool TryApplyDecision(ulong clientId,string visitorId,DecisionType decision){ if(!authority.CanMutateState(clientId)) return false; authority.BroadcastDecision(visitorId,(int)decision); return true; } } }

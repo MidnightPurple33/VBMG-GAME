@@ -1,0 +1,2 @@
+using UnityEngine;
+namespace Vbmg.InSet.Content { [CreateAssetMenu(menuName="VBMG/Rule")] public sealed class RuleDefinition:ScriptableObject { public string Id="rule"; [TextArea] public string Description=""; public int Priority; public RuleCategory Category; } public enum RuleCategory { Document, Physical, Social, Anomalous, Contradictory } }

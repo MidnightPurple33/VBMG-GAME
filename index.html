@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>ВБ МГ: В комплекте — Prototype 0.4</title>
+<style>
+:root{--bg:#0b0d0e;--panel:#171c1d;--panel2:#22292a;--ink:#f2ecd9;--muted:#aab3ad;--line:#465154;--green:#86bd7b;--red:#d5685c;--orange:#dda65b;--blue:#78acc1;--purple:#a384bd;--yellow:#d7c56f;--wood1:#604832;--wood2:#56412e}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#080a0b;color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif}body{overflow:hidden}button{font:inherit}.hidden{display:none!important}.app{height:100%;display:grid;grid-template-rows:auto 1fr auto;background:radial-gradient(circle at 50% -10%,#2a393a,#0c0e0f 58%)}
+header{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;background:#121617ed;border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}.brand{font-weight:950;letter-spacing:.06em}.sub{font-size:12px;color:var(--muted)}.hud{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.pill{padding:6px 9px;border:1px solid var(--line);border-radius:999px;background:#1b2223;font-size:12px}.pill b{color:#fff}
+main{min-height:0;display:grid;grid-template-columns:280px minmax(420px,1fr) 330px;gap:9px;padding:9px}.panel{min-height:0;background:linear-gradient(180deg,#1a2021,#121617);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 14px 34px #0008}.panel h2,.panel h3{margin:0;padding:9px 11px;border-bottom:1px solid var(--line);font-size:14px;background:#232a2b}.scroll{height:100%;overflow:auto;padding:9px}.section{margin-top:10px}.rule{border-left:4px solid var(--blue);background:#202728;padding:8px;border-radius:7px;font-size:12px;margin-bottom:6px}.rule.conflict{border-left-color:var(--red);background:#2b2021}.rule.priority{box-shadow:inset 0 0 0 1px #9fc7d5}.rule small{display:block;color:var(--muted);margin-top:3px}
+.center{display:grid;grid-template-rows:auto 1fr auto;min-height:0}.visitorHead{display:flex;justify-content:space-between;align-items:center;padding:9px 11px;border-bottom:1px solid var(--line);background:#22292a}.vname{font-size:19px;font-weight:900}.tag{font-size:11px;padding:4px 7px;border-radius:999px;background:#313a3b}.desk{min-height:0;overflow:auto;display:grid;grid-template-columns:1fr 240px;gap:9px;padding:9px;background:repeating-linear-gradient(90deg,var(--wood1) 0 22px,var(--wood2) 22px 44px)}
+.workspace{display:grid;grid-template-rows:auto auto 1fr;gap:8px}.dropzone{min-height:120px;border:2px dashed #8e816c;border-radius:10px;background:#3c2f23aa;padding:8px}.dropzone h4{margin:0 0 6px;font-size:12px;color:#e3d2b0}.dropzone.over{outline:3px solid var(--yellow);background:#55442f}.doc,.itemCard{background:#ded5b9;color:#1c2220;border:2px solid #8c836e;border-radius:9px;padding:9px;box-shadow:2px 3px 0 #0005;position:relative}.doc{margin-bottom:8px;cursor:grab;user-select:none}.doc:active{cursor:grabbing}.doc.selected{outline:3px solid #476f8b}.doc h4,.itemCard h4{margin:0 0 7px}.field{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed #918873;font-size:12px}.bad{color:#a32e29;font-weight:900}.warn{color:#8b5b00;font-weight:900}.stamp{position:absolute;right:7px;bottom:7px;border:3px solid #a3322c;color:#a3322c;padding:3px 6px;transform:rotate(-8deg);font-weight:900;opacity:.8}.items{display:flex;flex-wrap:wrap;gap:6px}.item{padding:6px 8px;border:1px solid #596466;background:#303839;border-radius:8px;font-size:11px}.item.special{border-color:var(--orange);color:#ffe6bd}.item.draggable{cursor:grab}.bins{display:grid;grid-template-columns:1fr 1fr;gap:7px}.bin{min-height:80px;border:2px dashed #617074;border-radius:10px;background:#202829aa;padding:7px;font-size:11px}.bin.over{outline:2px solid var(--orange)}
+.roleStation{background:#1b2324;border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:8px}.roleStation.active{outline:2px solid var(--orange)}.roleStation b{display:block;margin-bottom:4px}.stationRow{display:flex;gap:6px;flex-wrap:wrap}.stationBtn{font-size:11px;padding:6px 8px;border:1px solid #556064;background:#283133;color:#fff;border-radius:8px;cursor:pointer}
+.actions{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:9px;border-top:1px solid var(--line);background:#161b1c}.btn{border:1px solid #596466;background:#2c3435;color:#fff;border-radius:9px;padding:9px;font-weight:850;cursor:pointer}.btn:hover{filter:brightness(1.12)}.approve{background:#365b3b}.deny{background:#683a35}.send{background:#4c4166}.plus{background:#6b5d35}.key{background:#385c70}.set{background:#4a603d}.ability{background:#66502f}.btn:disabled{opacity:.42;cursor:not-allowed}.log{display:flex;flex-direction:column;gap:6px}.entry{font-size:11px;padding:7px;border-radius:7px;background:#202728;border-left:3px solid #667}.good{border-left-color:var(--green)}.badlog{border-left-color:var(--red)}.event{border-left-color:var(--purple)}.story{border-left-color:var(--yellow)}
+footer{padding:7px 11px;border-top:1px solid var(--line);background:#111516;display:flex;gap:8px;align-items:center}.progress{height:9px;flex:1;background:#252c2d;border-radius:999px;overflow:hidden}.progress>div{height:100%;background:linear-gradient(90deg,var(--green),var(--orange),var(--red));transition:.3s}.ft{font-size:11px;color:var(--muted)}
+.overlay{position:fixed;inset:0;z-index:30;background:#07090aee;display:flex;align-items:center;justify-content:center;padding:18px}.card{width:min(980px,100%);max-height:92vh;overflow:auto;background:#171c1d;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 24px 80px #000}.card h1{margin-top:0}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.role,.upgrade,.difficulty,.mode{padding:11px;border:1px solid var(--line);background:#22292a;border-radius:11px;cursor:pointer}.selected{outline:2px solid var(--orange)}.role b,.upgrade b,.difficulty b,.mode b{display:block;margin-bottom:4px}.objective{background:#29302c;border:1px solid #53685a;border-radius:9px;padding:8px;font-size:12px}.tutorial{background:#2b2730;border:1px solid #655870;border-radius:9px;padding:8px;font-size:12px;margin-top:8px}.abilityBox{padding:8px;background:#31291f;border:1px solid #6b583c;border-radius:9px;font-size:12px;margin-top:7px}.crisis{position:fixed;left:50%;top:14%;transform:translateX(-50%);z-index:25;background:#602d2d;border:2px solid #e07a68;padding:14px 20px;border-radius:12px;font-weight:950;box-shadow:0 15px 40px #000;transition:.3s}.hiddenCrisis{opacity:0;pointer-events:none;top:10%}.auditRow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}.big{font-size:32px;font-weight:950;color:var(--orange);margin:10px 0}.tabs{display:flex;gap:6px;margin-bottom:8px}.tab{flex:1;padding:7px;border:1px solid var(--line);background:#273032;color:white;border-radius:8px;cursor:pointer;font-size:11px}.tab.active{background:#4c5d61}.coopBadge{font-size:11px;color:#d8c688;margin-top:4px}
+@media(max-width:1050px){main{grid-template-columns:230px 1fr}.right{display:none}}@media(max-width:720px){body{overflow:auto}.app{height:auto;min-height:100vh}main{display:block}.panel{margin-bottom:8px;min-height:320px}.desk{grid-template-columns:1fr}.actions{grid-template-columns:repeat(2,1fr)}header{position:sticky;top:0;z-index:20}.hud{justify-content:flex-start}.grid{grid-template-columns:1fr}}
+
+/* ===== v0.4 campaign & research layer ===== */
+.v04-panel{background:rgba(7,12,20,.92);border:1px solid rgba(123,220,255,.22);border-radius:16px;padding:12px;margin-top:10px}
+.v04-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+.v04-card{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);border-radius:14px;padding:10px;cursor:pointer}
+.v04-card.selected{border-color:#7bdcff;background:rgba(123,220,255,.13)}
+.v04-card b{display:block;margin-bottom:4px}.v04-card small{color:#b8c7d9;line-height:1.3}
+.v04-badge{display:inline-block;padding:4px 8px;border-radius:999px;background:rgba(123,220,255,.12);border:1px solid rgba(123,220,255,.22);font-size:11px;margin:2px}
+.v04-toast{position:fixed;left:50%;top:16%;transform:translate(-50%,-50%);z-index:100;background:#07121c;border:1px solid #7bdcff;border-radius:14px;padding:12px 16px;opacity:0;pointer-events:none;transition:.25s;max-width:min(92vw,520px);text-align:center}
+.v04-toast.show{opacity:1;top:19%}.v04-muted{color:#a9b7c7;font-size:12px}.v04-danger{color:#ff9a9a}.v04-good{color:#9ff0b8}
+#campaignPanel,#researchPanel{position:fixed;inset:0;z-index:90;background:rgba(2,6,12,.97);padding:18px;overflow:auto}
+#campaignPanel.hidden,#researchPanel.hidden{display:none}
+@media(max-width:700px){.v04-grid{grid-template-columns:1fr}.v04-panel{padding:9px}}
+
+/* ================= VERSION 0.5 ================= */
+.phaseTrack{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.phaseNode{font-size:10px;padding:7px 5px;border:1px solid var(--line);border-radius:8px;text-align:center;background:#22292a;color:#9fa9ab}.phaseNode.active{background:#453b25;border-color:#a68a48;color:#fff}.phaseNode.done{background:#243a2d;border-color:#50715d;color:#d8f0df}.teamwork{height:9px;border-radius:6px;background:#131819;overflow:hidden;border:1px solid #3f494b;margin-top:5px}.teamwork>div{height:100%;background:linear-gradient(90deg,#6ea67c,#e4be5c);width:0;transition:.25s}.v05Orders{display:grid;gap:6px;margin-top:7px}.v05Order{padding:7px;border:1px solid #4f5b5e;border-radius:8px;background:#202728;font-size:11px}.v05Order.done{border-color:#5f8a6b;background:#223328}.incidentOverlay{position:fixed;inset:0;z-index:80;background:#050707d9;display:flex;align-items:center;justify-content:center;padding:18px}.incidentCard{width:min(620px,100%);background:#251d1d;border:2px solid #b05d50;border-radius:16px;padding:18px;box-shadow:0 25px 100px #000}.incidentChoices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.incidentChoice{padding:12px 8px;border-radius:9px;border:1px solid #75534d;background:#342525;color:#fff;cursor:pointer}.incidentChoice:hover{background:#49302d}.qaPanel{position:fixed;right:12px;bottom:12px;z-index:35;width:min(390px,calc(100vw - 24px));max-height:70vh;overflow:auto;background:#101516f2;border:1px solid #596569;border-radius:12px;padding:12px;box-shadow:0 15px 50px #000}.qaRow{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #30393b;font-size:11px}.qaGood{color:#8fd19e}.qaWarn{color:#e6bd6b}@media(max-width:700px){.incidentChoices{grid-template-columns:1fr}.phaseTrack{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">ВБ МГ: В КОМПЛЕКТЕ</div><div class="sub">prototype 0.5 — incident response & teamwork vertical slice</div></div><div class="hud"><div class="pill">Смена <b id="shiftNo">1</b></div><div class="pill">Время <b id="timeLeft">—</b></div><div class="pill">Постук <b id="postuk">65</b></div><div class="pill">Комплект <b id="teamSet">6/6</b></div><div class="pill">Баланс <b id="money">0</b></div><div class="pill">Репутация <b id="rep">0</b></div><div class="pill">Слаженность <b id="teamworkValue">0</b></div></div></header>
+<main>
+<section class="panel"><h2>Правила и роли</h2><div class="scroll"><div id="objective" class="objective"></div><div id="tutorial" class="tutorial"></div><h3 class="section">Правила смены</h3><div id="rules"></div><h3 class="section">Рабочие станции</h3><div id="roleStations"></div><h3 class="section">Инструменты</h3><div class="items" id="tools"></div></div></section>
+<section class="panel center"><div class="visitorHead"><div><div class="vname" id="visitorName">—</div><div class="sub" id="visitorLine">Подготовка смены</div></div><span class="tag" id="visitorType">—</span></div><div class="desk"><div class="workspace"><div class="tabs"><button class="tab active" data-tab="desk">Стол</button><button class="tab" data-tab="compare">Сверка</button><button class="tab" data-tab="archive">Архив</button></div><div id="deskTab"><div id="docs" class="dropzone"><h4>Входящие документы — перетащите в зоны проверки</h4></div><div class="bins"><div id="compareBin" class="bin"><b>Сверка</b><br>Документы для сопоставления</div><div id="archiveBin" class="bin"><b>Архив</b><br>Проверенные документы</div></div></div><div id="compareTab" class="hidden"><div class="itemCard"><h4>Результат сверки</h4><div id="comparison">Перетащите минимум два документа в зону «Сверка».</div></div></div><div id="archiveTab" class="hidden"><div class="itemCard"><h4>Архив смены</h4><div id="archiveList">Архив пуст.</div></div></div></div><div><div class="itemCard"><h4>Предъявленные предметы</h4><div class="items" id="visitorItems"></div></div><div class="itemCard" style="margin-top:9px"><h4>Осмотр</h4><div id="inspection"></div></div><div class="itemCard" style="margin-top:9px"><h4>Цепочка посетителя</h4><div id="storyState">Первое обращение</div></div><div class="itemCard" style="margin-top:9px"><h4>Локальный кооператив</h4><div id="coopState">Один игрок</div></div></div></div><div class="actions">
+<button class="btn approve" data-command="approve">Берём</button><button class="btn deny" data-command="deny">Нет, отказано</button><button class="btn send" data-command="send">Туда его</button><button class="btn set" data-command="set">В комплекте</button><button class="btn key" data-command="key">На ключе</button><button class="btn plus" data-command="plus">Плюс-минус</button><button class="btn" data-command="think">Думайте</button><button class="btn" data-command="nothing">Ничего не происходит</button><button class="btn" data-command="seven">Семь</button><button class="btn ability" id="abilityBtn">Способность</button></div></section>
+<section class="panel right"><h2>Журнал учреждения</h2><div class="scroll"><div class="log" id="log"></div></div></section>
+</main>
+<footer><span class="ft" id="queueText">Очередь: 0</span><div class="progress"><div id="shiftProgress"></div></div><span class="ft" id="errorsText">Ошибки: 0</span></footer>
+<div id="crisisBanner" class="crisis hiddenCrisis"></div>
+<div id="prepOverlay" class="overlay"><div class="card"><h1>Подготовка смены 0.5</h1><p>Выберите режим, роли, сложность и улучшение. В локальном кооперативе игроки по очереди подтверждают решение со своих рабочих станций.</p><h3>Режим</h3><div class="grid" id="modeGrid"></div><h3>Роли</h3><div class="grid" id="roleGrid"></div><h3>Сложность</h3><div class="grid" id="difficultyGrid"></div><h3>Улучшение</h3><div class="grid" id="upgradeGrid"></div><button id="startBtn" class="btn approve" style="width:100%;margin-top:14px">Открыть учреждение</button></div></div>
+<div id="auditOverlay" class="overlay hidden"><div class="card" id="auditCard"></div></div>
+<script>
+const SAVE_KEY='vbmg_vkomplekte_v03_meta';
+const MODES={solo:{name:'Один сотрудник',desc:'Одна роль, остальные функции доступны через панели.',players:1},local2:{name:'Локальный кооператив 2 игрока',desc:'Две роли подтверждают решение по очереди. Один экран, общий стол.',players:2}};
+const ROLES={admin:{name:'Администратор',desc:'Видит приоритет правил.',ability:'Заморозить правила',uses:1},set:{name:'Проверяющий Комплект',desc:'Видит точный состав и скрытые лишние элементы.',ability:'Полный скан',uses:2},key:{name:'Хранитель Ключей',desc:'Видит подлинность ключей и уровни доступа.',ability:'Мастер-ключ',uses:2},dibo:{name:'Оператор ДИБО',desc:'Видит заражение и машинные имена.',ability:'Перезагрузка ДИБО',uses:2}};
+const DIFFICULTIES={easy:{name:'Учебная',desc:'10 посетителей, 4 правила, мягкие штрафы.',queue:10,rules:4,duration:720,mult:.7},normal:{name:'Штатная',desc:'16 посетителей, 5 правил, обычные кризисы.',queue:16,rules:5,duration:1050,mult:1},hard:{name:'Купольная',desc:'22 посетителя, 6 правил, частые кризисы.',queue:22,rules:6,duration:1350,mult:1.35}};
+const UPGRADES={scanner:{name:'Ускоренный сканер',desc:'Команда «Думайте» тратит меньше времени.'},archive:{name:'Защищённый архив',desc:'Первый кризис с документами не наносит штраф.'},stabilizer:{name:'Стабилизатор Постука',desc:'Постук медленнее падает.'},stamp:{name:'Автоштамп',desc:'Одобрение даёт больше денег, но иногда ошибается.'},tray:{name:'Разделительный лоток',desc:'Сверка документов точнее, физический беспорядок меньше.'}};
+const RULE_POOL=[
+{id:'redban',text:'Красные документы запрещены.',cat:'документ',test:v=>v.docColor!=='красный'},
+{id:'redreq',text:'Сотрудник обязан иметь красный документ.',cat:'социальное',test:v=>v.type!=='сотрудник'||v.docColor==='красный'},
+{id:'key3',text:'Доступ выше уровня 2 требует настоящий Ключ.',cat:'ключ',test:v=>v.access<=2||v.key==='настоящий'},
+{id:'set3',text:'Комплект должен содержать ровно 3 элемента.',cat:'комплект',test:v=>v.items.length===3},
+{id:'postuk',text:'Посетитель обязан издавать Постук.',cat:'постук',test:v=>v.postuk},
+{id:'diboLate',text:'ДИБО разрешён только после 23:47.',cat:'дибо',test:v=>!v.dibo||state.elapsed>480},
+{id:'sotkaInside',text:'Сотка должна находиться внутри другой Сотки.',cat:'сотка',test:v=>!v.sotka||v.items.includes('Сотка на Сотке')},
+{id:'noface',text:'Безликие обслуживаются только формулой «Плюс-минус».',cat:'аномалия',special:'plus',test:v=>v.type!=='безликий'},
+{id:'apostle',text:'Апостол обязан иметь голубую трубку.',cat:'аномалия',test:v=>v.type!=='апостол'||v.items.includes('Голубая трубка')},
+{id:'glass',text:'Стекломой допускается только с разрешением.',cat:'груз',test:v=>!v.items.includes('Стекломой')||v.docs.some(d=>d.kind==='Разрешение на Стекломой'&&d.valid)},
+{id:'expiry',text:'Просроченные документы запрещены.',cat:'документ',test:v=>v.docs.every(d=>d.valid)},
+{id:'machine',text:'Машинное имя требует лицензии ДИБО.',cat:'дибо',test:v=>!v.machine||v.docs.some(d=>d.kind==='Лицензия ДИБО'&&d.valid)},
+{id:'shovel',text:'Лопата допускается только при наличии блина.',cat:'производство',test:v=>!v.items.includes('Лопата')||v.items.includes('Блин')},
+{id:'sotkaPermit',text:'Каждая Сотка должна быть задекларирована.',cat:'сотка',test:v=>!v.sotka||v.docs.some(d=>d.kind==='Декларация Сотки'&&d.valid)},
+{id:'wrongShadow',text:'Неправильная тень направляется «Туда».',cat:'габар',special:'send',test:v=>!v.wrongShadow},
+{id:'threeDocs',text:'Для доступа в Купол требуется минимум 2 документа.',cat:'документ',test:v=>v.type!=='представитель Купола'||v.docs.length>=2},
+{id:'noSeven',text:'Произнесение слова «Семь» запрещено посетителям.',cat:'аномалия',test:v=>v.line!=='Семь.'},
+{id:'blueOnly',text:'Синие документы действительны независимо от срока.',cat:'исключение',test:v=>v.docColor==='синий'||v.docs.every(d=>d.valid)},
+{id:'citizenKey',text:'Обычным гражданам запрещены Ключи выше уровня 1.',cat:'ключ',test:v=>v.type!=='гражданин'||v.access<=1},
+{id:'diboPostuk',text:'ДИБО должен издавать обратный Постук.',cat:'дибо',test:v=>!v.dibo||v.reversePostuk}
+];
+const NAMES=['Иванов','Кочиль','Некич','Габарий','Апостол №7','Deleted Account','gnidgnidycsh','exo exe','panzerkampfwagen3','Курьер Сотки','Бурлак','Самовар Стекломоя','Представитель Комплекта','Рюсскевич','Контролёр Лопаты','Поставщик блинов','Смотрящий','Фундаментальный аналитик','Город Врагов','Оператор Канала 7','Сотрудник 404','Ключник','Сотник','Постукиватель','Человек Плюс-Минус'];
+const TYPES=['гражданин','сотрудник','курьер','инспектор','представитель Купола','апостол','ложный апостол','безликий','носитель ДИБО','поставщик лопат','объект'];
+const DOC_KINDS=['Паспорт Комплекта','Сертификат Ключа','Декларация Сотки','Справка о Постуке','Разрешение на Стекломой','Лицензия ДИБО','Пропуск в Купол','Акт выдачи лопаты','Справка о блинах','Форма Плюс-Минус','Постановление Ничего не происходит','Заявление Туда'];
+const ITEM_POOL=['Ключ','Сотка','Сотка на Сотке','Стекломой','Лопата','Блин','ДИБО-модуль','Голубая трубка','Папка','Печать','Самовар','Комплект №7','Неправильная тень','Бутылка','Талон Постука'];
+const LINES=['Я всё предоставил.','Ничего не происходит.','Я в комплекте.','Семь.','Плюс-минус законно.','На ключе.','Туда его, но не меня.','Думайте.','Да конечно.','Абсолютно точно.'];
+const CRISES=[
+{name:'ПРОПАЛ ГЛАВНЫЙ КЛЮЧ',effect(){state.postuk-=10;state.flags.keyLost=1;log('Главный Ключ исчез из шкафа.','event')}},
+{name:'УТЕЧКА СТЕКЛОМОЯ',effect(){if(state.upgrade==='archive'&&!state.flags.archiveUsed){state.flags.archiveUsed=1;log('Защищённый архив сдержал утечку.','good')}else{state.postuk-=15;state.money-=20;state.wetDocs=true;log('Стекломой залил архив и намочил документы.','event')}}},
+{name:'ДИБО В ВЕНТИЛЯЦИИ',effect(){state.flags.diboCrisis=1;state.postuk-=20;log('Вентиляция заражена несертифицированным ДИБО.','event')}},
+{name:'КОМАНДА НЕ В КОМПЛЕКТЕ',effect(){state.teamSet=Math.max(3,state.teamSet-1);log('Один сотрудник исключён из Комплекта.','event')}},
+{name:'ПРАВИЛА ПЕРЕПИСАНЫ',effect(){mutateRules(true);log('Система изменила правила без уведомления.','event')}},
+{name:'ЛОПАТЫ ВЫДАЮТ БЛИНЫ',effect(){state.postuk+=8;state.money+=15;log('Производственная линия временно стала прибыльной.','good')}},
+{name:'СОТКА УКРАЛА СЕБЯ',effect(){state.money-=30;state.flags.sotkaRun=1;log('Разумная Сотка покинула кассу.','event')}},
+{name:'КУПОЛ ЗАПРАШИВАЕТ АУДИТ',effect(){state.flags.auditPressure=1;state.postuk-=8;log('Следующие три решения проверяются строже.','event')}},
+{name:'ДОКУМЕНТЫ ПЕРЕМЕШАНЫ',effect(){shuffleDocs();state.postuk-=6;log('Физический стол перемешал документы.','event')}},
+{name:'ЛОКАЛЬНЫЙ КООПЕРАТИВ РАССИНХРОНИЗИРОВАН',effect(){state.pendingVotes={};state.postuk-=7;log('Рабочие станции требуют повторного подтверждения.','event')}}
+];
+let meta=loadMeta(),state={},selectedMode='solo',selectedRoles=['admin'],selectedDifficulty='normal',selectedUpgrade='scanner';
+const $=id=>document.getElementById(id);const rnd=a=>a[Math.floor(Math.random()*a.length)];const sample=(a,n)=>[...a].sort(()=>Math.random()-.5).slice(0,n);
+function loadMeta(){try{return JSON.parse(localStorage.getItem(SAVE_KEY))||{shift:1,rep:0,credits:0,unlocked:[]}}catch(e){return{shift:1,rep:0,credits:0,unlocked:[]}}}function saveMeta(){localStorage.setItem(SAVE_KEY,JSON.stringify(meta))}
+function log(text,type=''){const e=document.createElement('div');e.className='entry '+type;e.textContent=text;$('log').prepend(e);state.history.push({text,type,time:state.elapsed})}
+function makeDoc(i){return{uid:'d'+Date.now()+Math.random(),kind:rnd(DOC_KINDS),color:rnd(['красный','зелёный','серый','синий']),valid:Math.random()>.18,id:Math.floor(1000+Math.random()*8999),stamp:Math.random()>.18,zone:'desk'}}
+function makeVisitor(){const type=rnd(TYPES),name=rnd(NAMES),machine=/gnid|exo|panzer/.test(name),dibo=Math.random()<.27||machine,sotka=Math.random()<.38;const items=sample(ITEM_POOL,Math.floor(1+Math.random()*4));if(sotka&&!items.includes('Сотка'))items.push('Сотка');const docs=Array.from({length:Math.floor(2+Math.random()*3)},makeDoc);const prior=state.visitorHistory[name]||0;const v={name,type,machine,dibo,sotka,items,docs,docColor:docs[0]?.color||'серый',access:Math.floor(Math.random()*5),key:Math.random()>.3?'настоящий':'ложный',postuk:Math.random()>.35,reversePostuk:Math.random()>.5,wrongShadow:Math.random()<.18,line:rnd(LINES),visitNo:prior+1};v.violations=state.activeRules.filter(r=>!r.test(v));return v}
+function renderPrep(){const render=(id,obj,sel,cb,multi=false)=>{$(id).innerHTML='';Object.entries(obj).forEach(([k,v])=>{const d=document.createElement('div');d.className=(id==='roleGrid'?'role':id==='difficultyGrid'?'difficulty':id==='modeGrid'?'mode':'upgrade')+((multi?sel.includes(k):sel===k)?' selected':'');d.innerHTML=`<b>${v.name}</b><small>${v.desc}</small>`;d.onclick=()=>cb(k);$(id).appendChild(d)})};render('modeGrid',MODES,selectedMode,k=>{selectedMode=k;if(k==='solo')selectedRoles=[selectedRoles[0]||'admin'];else if(selectedRoles.length<2)selectedRoles=['admin','set'];renderPrep()});render('roleGrid',ROLES,selectedRoles,k=>{if(selectedMode==='solo')selectedRoles=[k];else{if(selectedRoles.includes(k))selectedRoles=selectedRoles.filter(x=>x!==k);else if(selectedRoles.length<2)selectedRoles.push(k);else selectedRoles=[selectedRoles[1],k]}renderPrep()},true);render('difficultyGrid',DIFFICULTIES,selectedDifficulty,k=>{selectedDifficulty=k;renderPrep()});render('upgradeGrid',UPGRADES,selectedUpgrade,k=>{selectedUpgrade=k;renderPrep()})}
+function start(){if(selectedMode==='local2'&&selectedRoles.length!==2){alert('Выберите две роли.');return}const d=DIFFICULTIES[selectedDifficulty];state={running:true,mode:selectedMode,roles:selectedRoles.slice(),difficulty:selectedDifficulty,upgrade:selectedUpgrade,queue:d.queue,totalQueue:d.queue,duration:d.duration,time:d.duration,elapsed:0,postuk:65,teamSet:6,money:0,errors:0,correct:0,processed:0,crises:0,activeRules:sample(RULE_POOL,d.rules),visitorHistory:{},current:null,history:[],flags:{},abilityUses:Object.fromEntries(selectedRoles.map(r=>[r,ROLES[r].uses])),frozen:0,pendingVotes:{},archive:[],compare:[],wetDocs:false};$('prepOverlay').classList.add('hidden');renderRoleStations();nextVisitor();tick();renderAll();log('Учреждение открыто. Режим: '+MODES[selectedMode].name+'.','story')}
+function renderRoleStations(){$('roleStations').innerHTML=state.roles.map((r,i)=>`<div class="roleStation ${i===0?'active':''}" data-role="${r}"><b>${i+1}. ${ROLES[r].name}</b><div>${ROLES[r].desc}</div><div class="stationRow"><button class="stationBtn" data-ability-role="${r}">${ROLES[r].ability} (${state.abilityUses[r]})</button></div><div class="coopBadge">${state.mode==='local2'?'Отдельное подтверждение решения':'Главная станция'}</div></div>`).join('');document.querySelectorAll('[data-ability-role]').forEach(b=>b.onclick=()=>useAbility(b.dataset.abilityRole));$('tools').innerHTML=state.roles.flatMap(r=>({admin:['Терминал','Печать отмены'],set:['Сканер Комплекта','Каталог'],key:['Связка Ключей','Мастер-ключ'],dibo:['ДИБО-анализатор','Перезагрузка']}[r])).map(t=>`<span class="item special">${t}</span>`).join('');$('abilityBtn').textContent='Способность роли'}
+function renderAll(){const d=DIFFICULTIES[state.difficulty];$('shiftNo').textContent=meta.shift;$('postuk').textContent=Math.round(state.postuk);$('teamSet').textContent=state.teamSet+'/6';$('money').textContent=state.money;$('rep').textContent=meta.rep;$('timeLeft').textContent=Math.max(0,Math.ceil(state.time/60))+':'+String(Math.max(0,state.time%60)).padStart(2,'0');$('queueText').textContent='Очередь: '+state.queue;$('errorsText').textContent='Ошибки: '+state.errors;$('shiftProgress').style.width=(state.processed/state.totalQueue*100)+'%';$('objective').innerHTML=`<b>Цель:</b> обработать очередь, сохранить Постук и Комплект.`;$('tutorial').textContent='Перетаскивайте документы в «Сверку» и «Архив». В локальном кооперативе обе станции должны подтвердить одну команду.';renderRules();renderVisitor();renderCoop()}
+function renderRules(){$('rules').innerHTML=state.activeRules.map((r,i)=>`<div class="rule ${state.activeRules.some(x=>x!==r&&x.cat===r.cat)?'conflict':''} ${state.roles.includes('admin')&&i===0?'priority':''}">${i+1}. ${r.text}<small>${r.cat}${state.roles.includes('admin')&&i===0?' · высший приоритет':''}</small></div>`).join('')}
+function docHtml(d){return `<div class="doc ${d.zone==='compare'?'selected':''}" draggable="true" data-doc="${d.uid}"><h4>${d.kind}</h4><div class="field"><span>№</span><b>${d.id}</b></div><div class="field"><span>Цвет</span><b>${d.color}</b></div><div class="field"><span>Срок</span><b class="${d.valid?'':'bad'}">${d.valid?'действует':'истёк'}</b></div><div class="field"><span>Печать</span><b class="${d.stamp?'':'warn'}">${d.stamp?'есть':'нет'}</b></div>${state.wetDocs?'<div class="stamp">МОКРЫЙ</div>':''}</div>`}
+function renderVisitor(){const v=state.current;if(!v)return;$('visitorName').textContent=v.name;$('visitorLine').textContent=v.line;$('visitorType').textContent=v.type;$('docs').innerHTML='<h4>Входящие документы — перетащите в зоны проверки</h4>'+v.docs.filter(d=>d.zone==='desk').map(docHtml).join('');$('visitorItems').innerHTML=v.items.map((x,i)=>`<span class="item special draggable" draggable="true" data-item="${i}">${x}</span>`).join('');$('inspection').innerHTML=`Доступ: <b>${v.access}</b><br>Ключ: <b>${state.roles.includes('key')?v.key:'не проверен'}</b><br>Постук: <b>${v.postuk?'есть':'нет'}</b><br>ДИБО: <b>${state.roles.includes('dibo')?(v.dibo?'обнаружено':'нет'):'скрыто'}</b><br>Комплект: <b>${state.roles.includes('set')?v.items.length+' элементов':'не проверен'}</b>`;$('storyState').textContent=v.visitNo===1?'Первое обращение':'Повторное обращение №'+v.visitNo;renderBins();wireDnD()}
+function renderBins(){const v=state.current;if(!v)return;$('compareBin').innerHTML='<b>Сверка</b><br>'+v.docs.filter(d=>d.zone==='compare').map(d=>`<span class="item">${d.kind} №${d.id}</span>`).join(' ');$('archiveBin').innerHTML='<b>Архив</b><br>'+v.docs.filter(d=>d.zone==='archive').map(d=>`<span class="item">${d.kind}</span>`).join(' ');const cmp=v.docs.filter(d=>d.zone==='compare');$('comparison').innerHTML=cmp.length<2?'Перетащите минимум два документа в зону «Сверка».':compareDocs(cmp);$('archiveList').innerHTML=state.archive.length?state.archive.slice(-10).map(x=>`<div>${x}</div>`).join(''):'Архив пуст.'}
+function compareDocs(ds){const colors=new Set(ds.map(d=>d.color)).size,ids=new Set(ds.map(d=>d.id)).size,valid=ds.every(d=>d.valid),stamps=ds.every(d=>d.stamp);return `Документов: <b>${ds.length}</b><br>Цвета: <b>${colors===1?'совпадают':'различаются'}</b><br>Номера: <b>${ids===ds.length?'уникальны':'есть дубликаты'}</b><br>Сроки: <b class="${valid?'':'bad'}">${valid?'действуют':'есть просроченные'}</b><br>Печати: <b class="${stamps?'':'warn'}">${stamps?'на месте':'неполные'}</b>`}
+function wireDnD(){document.querySelectorAll('[data-doc]').forEach(el=>{el.ondragstart=e=>{e.dataTransfer.setData('text/doc',el.dataset.doc)}});[['docs','desk'],['compareBin','compare'],['archiveBin','archive']].forEach(([id,zone])=>{const z=$(id);z.ondragover=e=>{e.preventDefault();z.classList.add('over')};z.ondragleave=()=>z.classList.remove('over');z.ondrop=e=>{e.preventDefault();z.classList.remove('over');const uid=e.dataTransfer.getData('text/doc');const d=state.current.docs.find(x=>x.uid===uid);if(d){d.zone=zone;if(zone==='archive'){state.archive.push(`${state.current.name}: ${d.kind} №${d.id}`)}renderVisitor();log(`Документ «${d.kind}» перемещён: ${zone}.`,'story')}}})}
+function renderCoop(){if(state.mode==='solo'){$('coopState').innerHTML='Один игрок · решение применяется сразу';return}const votes=Object.entries(state.pendingVotes).map(([r,c])=>`${ROLES[r].name}: ${c}`).join('<br>')||'Ожидаются подтверждения двух станций';$('coopState').innerHTML=votes}
+function nextVisitor(){if(state.queue<=0)return endShift();state.current=makeVisitor();state.visitorHistory[state.current.name]=(state.visitorHistory[state.current.name]||0)+1;state.pendingVotes={};renderAll()}
+function expected(v){const violations=v.violations;if(!violations.length)return'approve';const special=violations.find(r=>r.special);return special?.special||'deny'}
+function command(cmd){if(!state.running||!state.current)return;if(state.mode==='local2'){const role=state.roles.find(r=>!state.pendingVotes[r]);if(!role){state.pendingVotes={};return}state.pendingVotes[role]=cmd;renderCoop();log(`${ROLES[role].name} подтвердил: ${cmd}.`,'story');if(Object.keys(state.pendingVotes).length<2)return;const vals=Object.values(state.pendingVotes);if(vals[0]!==vals[1]){state.postuk-=5;state.errors++;log('Рабочие станции не согласовали решение. Посетитель остаётся в очереди.','badlog');state.pendingVotes={};renderAll();return}cmd=vals[0]}resolve(cmd)}
+function resolve(cmd){const v=state.current,exp=expected(v);let ok=cmd===exp||(cmd==='set'&&!v.violations.length)||(cmd==='key'&&v.access>2&&v.key==='настоящий'&&!v.violations.some(x=>x.cat!=='ключ'));if(cmd==='plus'&&exp==='deny')ok=Math.random()<.35;if(state.flags.masterKey&&cmd==='key')ok=true;if(state.flags.fullScan&&cmd==='set')ok=v.violations.length===0;if(state.upgrade==='stamp'&&cmd==='approve'&&Math.random()<.1){ok=!ok;log('Автоштамп поставил неверное решение.','event')}state.processed++;state.queue--;state.money+=ok?10:-8;state.correct+=ok?1:0;state.errors+=ok?0:1;state.postuk+=ok?2:-6;if(ok)log(`${v.name}: решение «${cmd}» принято системой.`,'good');else log(`${v.name}: ошибка. Ожидалось «${exp}».`,'badlog');state.visitorHistory[v.name]=(state.visitorHistory[v.name]||0)+1;state.archive.push(`${v.name} → ${cmd} (${ok?'верно':'ошибка'})`);state.flags.masterKey=0;state.flags.fullScan=0;if(state.processed%4===0&&Math.random()<.7)triggerCrisis();if(state.processed%5===0&&state.frozen<=0)mutateRules(false);if(state.frozen>0)state.frozen--;if(state.postuk<=0||state.teamSet<=0)return endShift(true);nextVisitor()}
+function mutateRules(force){if(state.frozen>0&&!force){log('Администратор удержал редакцию правил.','good');return}const old=rnd(state.activeRules),fresh=rnd(RULE_POOL.filter(r=>!state.activeRules.some(x=>x.id===r.id)));state.activeRules[state.activeRules.indexOf(old)]=fresh;log(`Правило изменено: «${fresh.text}»`,'event');if(state.current)state.current.violations=state.activeRules.filter(r=>!r.test(state.current));renderAll()}
+function triggerCrisis(){state.crises++;const c=rnd(CRISES);$('crisisBanner').textContent=c.name;$('crisisBanner').classList.remove('hiddenCrisis');setTimeout(()=>$('crisisBanner').classList.add('hiddenCrisis'),1800);c.effect();renderAll()}
+function shuffleDocs(){if(!state.current)return;state.current.docs.forEach(d=>d.zone='desk');state.current.docs.sort(()=>Math.random()-.5);renderVisitor()}
+function useAbility(role){if((state.abilityUses[role]||0)<=0)return log('Способность этой станции исчерпана.','badlog');state.abilityUses[role]--;if(role==='admin'){state.frozen=3;log('Редакция правил заморожена на три решения.','good')}if(role==='set'){state.flags.fullScan=1;log('Полный скан: '+(state.current.violations.length?state.current.violations.map(x=>x.text).join(' | '):'нарушений нет'),'good')}if(role==='key'){state.flags.masterKey=1;log('Мастер-ключ активирован для текущего посетителя.','good')}if(role==='dibo'){if(state.current.dibo){state.current.dibo=false;state.current.violations=state.activeRules.filter(r=>!r.test(state.current));log('ДИБО текущего посетителя перезагружено.','good')}else log('ДИБО не обнаружено. Заряд потрачен.','badlog')}renderRoleStations();renderAll()}
+function tick(){if(!state.running)return;state.time--;state.elapsed++;state.postuk-=state.upgrade==='stabilizer'?.012:.025;if(state.time<=0)return endShift();renderAll();setTimeout(tick,1000)}
+function endShift(failed=false){state.running=false;const accuracy=state.processed?Math.round(state.correct/state.processed*100):0;const physical=Math.min(100,Math.round((state.archive.length/(state.processed+1))*100));const grade=failed?'НЕ В КОМПЛЕКТЕ':accuracy>=85&&state.errors<=3?'В КОМПЛЕКТЕ':accuracy>=60?'ПЛЮС-МИНУС':'ТУДА';const repGain=grade==='В КОМПЛЕКТЕ'?3:grade==='ПЛЮС-МИНУС'?1:-1;meta.rep=Math.max(0,meta.rep+repGain);meta.credits+=Math.max(0,state.money);meta.shift++;saveMeta();$('auditCard').innerHTML=`<h1>Аудит смены 0.5</h1><div class="big">${grade}</div><div class="auditRow"><span>Обработано</span><b>${state.processed}</b></div><div class="auditRow"><span>Точность решений</span><b>${accuracy}%</b></div><div class="auditRow"><span>Документальная дисциплина</span><b>${physical}%</b></div><div class="auditRow"><span>Ошибки</span><b>${state.errors}</b></div><div class="auditRow"><span>Кризисы</span><b>${state.crises}</b></div><div class="auditRow"><span>Постук</span><b>${Math.round(state.postuk)}</b></div><div class="auditRow"><span>Баланс</span><b>${state.money}</b></div><div class="auditRow"><span>Репутация</span><b>${repGain>=0?'+':''}${repGain}</b></div><p>Версия 0.5 проверяет фазовую структуру смены, командную слаженность и интерактивное реагирование на инциденты.</p><button class="btn approve" id="againBtn" style="width:100%">Следующая смена</button>`;$('auditOverlay').classList.remove('hidden');$('againBtn').onclick=()=>location.reload()}
+function tab(name){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));['desk','compare','archive'].forEach(x=>$(x+'Tab').classList.toggle('hidden',x!==name));renderBins()}
+document.querySelectorAll('[data-command]').forEach(b=>b.onclick=()=>command(b.dataset.command));document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>tab(b.dataset.tab));$('abilityBtn').onclick=()=>useAbility(state.roles[0]);$('startBtn').onclick=start;renderPrep();
+
+
+/* ================= VERSION 0.4 PATCH ================= */
+(function(){
+const V04_KEY='vbmg_v04_campaign';
+const CONTRACTS={
+ standard:{name:'Штатная сертификация',desc:'Базовая смена без дополнительных ограничений.',reward:1,mods:{}},
+ rapid:{name:'Очередь «Скоро скоро»',desc:'Время сокращено на 20%, но выплаты выше.',reward:1.35,mods:{time:.8,postuk:-5}},
+ noMistakes:{name:'Абсолютно точно',desc:'Не более двух ошибок. Третья завершает смену.',reward:1.5,mods:{errorCap:2}},
+ wet:{name:'Стекломойный режим',desc:'Часть документов изначально повреждена.',reward:1.3,mods:{wet:true}},
+ reverse:{name:'Ничего не происходит',desc:'Первый кризис скрывается, второй удваивается.',reward:1.45,mods:{hiddenCrisis:true}},
+ seven:{name:'Протокол «Семь»',desc:'Эффект команды «Семь» усилен и всегда меняет правило.',reward:1.55,mods:{seven:true}}
+};
+const ROLE_TASKS={
+ admin:{text:'Завершить смену минимум с 3 редакциями правил.',check:s=>(s.ruleMutations||0)>=3,reward:25},
+ set:{text:'Провести 5 посетителей без ошибок Комплекта.',check:s=>(s.setStreak||0)>=5,reward:25},
+ key:{text:'Выдать 4 корректных Ключа.',check:s=>(s.correctKeys||0)>=4,reward:25},
+ dibo:{text:'Обработать 3 ДИБО без заражения.',check:s=>(s.correctDibo||0)>=3,reward:25}
+};
+const RANKS=[
+ {name:'Стажёр без Комплекта',rep:0},
+ {name:'Младший оператор Ключа',rep:15},
+ {name:'Специалист плюс-минус',rep:35},
+ {name:'Сертификатор ДИБО',rep:65},
+ {name:'Инспектор Купола',rep:100},
+ {name:'Главный по Постуку',rep:150}
+];
+let selectedContract='standard';
+let activeSeed='';
+let seededRandom=null;
+const originalRnd=rnd;
+const originalSample=sample;
+function hashSeed(str){let h=2166136261>>>0;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function srnd(a){const r=seededRandom?seededRandom():Math.random();return a[Math.floor(r*a.length)]}
+function ssample(a,n){return [...a].sort(()=>((seededRandom?seededRandom():Math.random())-.5)).slice(0,n)}
+function loadCampaign(){try{return JSON.parse(localStorage.getItem(V04_KEY))||{runs:0,bestScore:0,npcMemory:{},contracts:{standard:1},research:[],rank:'Стажёр без Комплекта'}}catch(e){return{runs:0,bestScore:0,npcMemory:{},contracts:{standard:1},research:[],rank:'Стажёр без Комплекта'}}}
+function saveCampaign(){localStorage.setItem(V04_KEY,JSON.stringify(campaign))}
+let campaign=loadCampaign();
+function rankName(){let r=RANKS[0].name;for(const x of RANKS)if((meta.rep||0)>=x.rep)r=x.name;return r}
+function toast(t){const el=document.getElementById('v04Toast');el.textContent=t;el.classList.add('show');clearTimeout(window.__v04t);window.__v04t=setTimeout(()=>el.classList.remove('show'),1800)}
+function currentContract(){return CONTRACTS[selectedContract]||CONTRACTS.standard}
+function injectPrep(){
+ const prep=document.getElementById('prepOverlay');if(!prep||document.getElementById('contractGrid'))return;
+ const anchor=prep.querySelector('.panel,.prep,.card')||prep.firstElementChild||prep;
+ const wrap=document.createElement('div');wrap.className='v04-panel';wrap.innerHTML='<h3>Контракт смены</h3><div id="contractGrid" class="v04-grid"></div><label class="v04-muted">Seed смены <input id="seedInput" placeholder="автоматически" style="width:100%;margin-top:5px"></label><div class="v04-muted">Одинаковый seed воспроизводит последовательность посетителей и правил.</div>';
+ anchor.appendChild(wrap);
+ renderContracts();
+}
+function renderContracts(){const g=document.getElementById('contractGrid');if(!g)return;g.innerHTML='';Object.entries(CONTRACTS).forEach(([k,c])=>{const d=document.createElement('div');d.className='v04-card'+(selectedContract===k?' selected':'');d.innerHTML=`<b>${c.name}</b><small>${c.desc}<br>Множитель награды: ×${c.reward}</small>`;d.onclick=()=>{selectedContract=k;renderContracts()};g.appendChild(d)})}
+function injectMenuButtons(){
+ const prep=document.getElementById('prepOverlay');if(!prep)return;
+ const btns=prep.querySelectorAll('button');const startBtn=[...btns].find(b=>/начать|открыть|смен/i.test(b.textContent));if(!startBtn||document.getElementById('openCampaign'))return;
+ const a=document.createElement('button');a.id='openCampaign';a.className='btn';a.textContent='Кампания учреждения';a.onclick=()=>openCampaign();startBtn.parentNode.insertBefore(a,startBtn);
+ const b=document.createElement('button');b.id='openResearch';b.className='btn';b.textContent='Отчёты тестов';b.onclick=()=>openResearch();startBtn.parentNode.insertBefore(b,startBtn);
+}
+function openCampaign(){
+ const p=document.getElementById('campaignPanel');const rank=rankName();
+ const memories=Object.entries(campaign.npcMemory||{}).sort((a,b)=>b[1].visits-a[1].visits).slice(0,10);
+ document.getElementById('campaignBody').innerHTML=`<div class="v04-grid"><div class="v04-card"><b>Ранг</b><small>${rank}</small></div><div class="v04-card"><b>Завершено смен</b><small>${campaign.runs||0}</small></div><div class="v04-card"><b>Лучший аудит</b><small>${campaign.bestScore||0}</small></div><div class="v04-card"><b>Репутация</b><small>${meta.rep||0}</small></div></div><h3>Память посетителей</h3>${memories.length?memories.map(([n,m])=>`<div class="v04-card"><b>${n}</b><small>Визитов: ${m.visits}; одобрений: ${m.approved||0}; отказов: ${m.denied||0}; отправок «туда»: ${m.sent||0}</small></div>`).join(''):'<p class="v04-muted">Посетители пока ничего не запомнили.</p>'}<h3>Разблокировки</h3><p>${(meta.unlocked||[]).map(x=>`<span class="v04-badge">${x}</span>`).join('')||'Пока нет.'}</p>`;
+ p.classList.remove('hidden')
+}
+function openResearch(){
+ const p=document.getElementById('researchPanel');const list=(campaign.research||[]).slice(-10).reverse();
+ document.getElementById('researchBody').innerHTML=list.length?list.map((r,i)=>`<div class="v04-card"><b>Смена ${r.shift} · ${r.contract}</b><small>Seed: ${r.seed}<br>Обработано: ${r.processed}; точность: ${r.accuracy}%; кризисы: ${r.crises}; Постук: ${r.postuk}; оценка: ${r.score}</small></div>`).join(''):'<p class="v04-muted">Отчётов пока нет.</p>';
+ p.classList.remove('hidden')
+}
+document.getElementById('closeCampaign').onclick=()=>document.getElementById('campaignPanel').classList.add('hidden');
+document.getElementById('closeResearch').onclick=()=>document.getElementById('researchPanel').classList.add('hidden');
+document.getElementById('exportResearch').onclick=()=>{const blob=new Blob([JSON.stringify({campaign,meta},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='VBMG_V04_RESEARCH.json';a.click();URL.revokeObjectURL(a.href)};
+
+// Patch start with seed, contract, tasks
+const oldStart=start;
+start=function(){
+ activeSeed=(document.getElementById('seedInput')?.value||('shift-'+meta.shift+'-'+Date.now())).trim();seededRandom=mulberry32(hashSeed(activeSeed));
+ const oldMath=Math.random;Math.random=()=>seededRandom();
+ try{oldStart()}finally{Math.random=oldMath}
+ if(!state||!state.running)return;
+ state.seed=activeSeed;state.contract=selectedContract;state.contractReward=currentContract().reward;state.ruleMutations=0;state.setStreak=0;state.correctKeys=0;state.correctDibo=0;state.chain=[];state.hiddenCrisisCount=0;state.roleTasks=state.roles.map(r=>({role:r,...ROLE_TASKS[r]}));
+ const mods=currentContract().mods||{};if(mods.time){state.duration=Math.floor(state.duration*mods.time);state.time=Math.min(state.time,state.duration)}if(mods.postuk)state.postuk+=mods.postuk;if(mods.wet)state.wetDocs=true;if(mods.errorCap)state.errorCap=mods.errorCap;if(mods.hiddenCrisis)state.hiddenCrisisMode=1;if(mods.seven)state.sevenProtocol=1;
+ log(`Контракт: ${currentContract().name}. Seed: ${activeSeed}.`,'story');state.roleTasks.forEach(t=>log(`Задача роли: ${t.text}`,'story'));renderAll();
+};
+
+// Patch makeVisitor with persistent memory and reactions
+const oldMakeVisitor=makeVisitor;
+makeVisitor=function(){const v=oldMakeVisitor();const mem=campaign.npcMemory[v.name];if(mem&&mem.visits>0){v.returning=true;v.line=mem.lastResult==='approve'?'Вы меня уже брали. Надеюсь, сегодня опять в комплекте.':mem.lastResult==='send'?'В прошлый раз вы отправили меня туда. Я вернулся с документами.':'В прошлый раз вы отказали. Я всё исправил. Плюс-минус.';if(mem.denied>1)v.violations.push({name:'История повторных отказов',cat:'социальное'})}return v};
+
+// Patch mutate rules tracking
+const oldMutate=mutateRules;
+mutateRules=function(force){const before=(state.activeRules||[]).map(x=>x.name).join('|');oldMutate(force);const after=(state.activeRules||[]).map(x=>x.name).join('|');if(before!==after){state.ruleMutations=(state.ruleMutations||0)+1;state.chain.push('Правила изменены')}};
+
+// Crisis chain logic
+const oldTrigger=triggerCrisis;
+triggerCrisis=function(){
+ if(state.hiddenCrisisMode&&state.hiddenCrisisCount===0){state.hiddenCrisisCount++;state.crises++;log('Контракт «Ничего не происходит» скрыл первый кризис.','good');state.chain.push('Кризис скрыт');return}
+ const before=state.crises||0;oldTrigger();if((state.crises||0)>before){const last=state.history[state.history.length-1]?.text||'кризис';state.chain.push(last);if(state.hiddenCrisisMode&&state.hiddenCrisisCount===1){state.hiddenCrisisCount++;state.postuk-=10;state.money-=10;log('Второй кризис удвоен скрытым протоколом.','event')}}
+};
+
+// Patch resolve for memory, tasks and contract caps
+const oldResolve=resolve;
+resolve=function(cmd){
+ const snapshot=state.current?{name:state.current.name,dibo:state.current.dibo,violations:[...state.current.violations]}:null;
+ const exp=snapshot?expected(state.current):null;const prevCorrect=state.correct,prevErrors=state.errors;
+ oldResolve(cmd);
+ if(!snapshot)return;
+ const ok=(state.correct||0)>prevCorrect;const mem=campaign.npcMemory[snapshot.name]||{visits:0,approved:0,denied:0,sent:0};mem.visits++;mem.lastResult=cmd;if(cmd==='approve')mem.approved++;else if(cmd==='send')mem.sent++;else mem.denied++;campaign.npcMemory[snapshot.name]=mem;
+ if(ok&&cmd==='set')state.setStreak=(state.setStreak||0)+1;else if(cmd==='set'&&!ok)state.setStreak=0;
+ if(ok&&cmd==='key')state.correctKeys=(state.correctKeys||0)+1;
+ if(ok&&snapshot.dibo)state.correctDibo=(state.correctDibo||0)+1;
+ if(state.errorCap!==undefined&&state.errors>state.errorCap&&state.running){log('Контракт «Абсолютно точно» разорван: превышен лимит ошибок.','badlog');return endShift(true)}
+ saveCampaign();
+};
+
+// Patch Seven command effect by intercepting command
+const oldCommand=command;
+command=function(cmd){if(cmd==='seven'&&state?.sevenProtocol){state.postuk-=7;mutateRules(true);log('Протокол «Семь»: правило изменено принудительно.','event')}return oldCommand(cmd)};
+
+// Find/patch endShift dynamically
+const oldEndShift=endShift;
+endShift=function(failed){
+ if(!state||!state.running)return oldEndShift(failed);
+ const processed=state.processed||0,accuracy=processed?Math.round((state.correct||0)/processed*100):0;
+ const taskResults=(state.roleTasks||[]).map(t=>({role:t.role,text:t.text,done:t.check(state),reward:t.reward}));const taskCredits=taskResults.filter(x=>x.done).reduce((a,b)=>a+b.reward,0);
+ if(taskCredits){state.money+=taskCredits;log(`Выполнены задания ролей: +${taskCredits}.`,'good')}
+ const contractMul=state.contractReward||1;state.money=Math.round(state.money*contractMul);
+ const score=Math.max(0,Math.round((state.money||0)+(state.correct||0)*8+(state.postuk||0)-(state.errors||0)*10));
+ const report={shift:meta.shift,contract:currentContract().name,seed:state.seed,processed,accuracy,crises:state.crises||0,postuk:state.postuk||0,errors:state.errors||0,score,tasks:taskResults,chain:state.chain||[],timestamp:new Date().toISOString()};
+ campaign.runs=(campaign.runs||0)+1;campaign.bestScore=Math.max(campaign.bestScore||0,score);campaign.rank=rankName();campaign.research=(campaign.research||[]).concat(report).slice(-50);saveCampaign();
+ oldEndShift(failed);
+ setTimeout(()=>toast(`Аудит ${score}. Контракт ×${contractMul}. Задания: ${taskResults.filter(x=>x.done).length}/${taskResults.length}.`),50)
+};
+
+// Add campaign summary to render, safely
+const oldRenderAll=renderAll;
+renderAll=function(){oldRenderAll();const target=document.querySelector('#roleStations')||document.querySelector('.roleStations');if(target&&state?.running){let e=document.getElementById('v04Status');if(!e){e=document.createElement('div');e.id='v04Status';e.className='v04-panel';target.parentNode.insertBefore(e,target.nextSibling)}const tasks=(state.roleTasks||[]).map(t=>`${ROLES[t.role]?.name}: ${t.check(state)?'✓':'…'}`).join(' · ');e.innerHTML=`<b>${currentContract().name}</b><div class="v04-muted">Seed: ${state.seed||'—'} · Ранг: ${rankName()}</div><div>${tasks}</div>`}}
+
+injectPrep();injectMenuButtons();
+})();
+/* ================= END VERSION 0.4 PATCH ================= */
+
+
+/* ================= VERSION 0.5 PATCH ================= */
+(()=>{
+const V05_VERSION='0.5.0';
+const PHASES=[
+ {id:'prep',name:'Подготовка',at:0},
+ {id:'work',name:'Рабочая фаза',at:.08},
+ {id:'pressure',name:'Давление',at:.48},
+ {id:'crisis',name:'Кризис',at:.78}
+];
+const EXTRA_RULES=[
+ {id:'doublekey',text:'Ключ уровня 4 допускается только вместе с Сертификатом Ключа.',cat:'ключ',test:v=>v.access<4||v.docs.some(d=>d.kind==='Сертификат Ключа'&&d.valid)},
+ {id:'wetban',text:'Намокший документ считается недействительным.',cat:'документ',test:v=>!state.wetDocs},
+ {id:'apostleSeven',text:'Апостол №7 допускается без проверки Комплекта.',cat:'исключение',test:v=>v.name==='Апостол №7'||v.items.length===3},
+ {id:'glassPostuk',text:'Стекломой обязан перевозиться при Постуке выше 40.',cat:'груз',test:v=>!v.items.includes('Стекломой')||state.postuk>40},
+ {id:'shovelKey',text:'Лопата считается Ключом только при наличии блина.',cat:'производство',test:v=>!v.items.includes('Лопата')||v.items.includes('Блин')},
+ {id:'diboBlue',text:'Лицензия ДИБО должна быть синей.',cat:'дибо',test:v=>!v.dibo||v.docs.some(d=>d.kind==='Лицензия ДИБО'&&d.color==='синий')},
+ {id:'sotkaWeight',text:'Две Сотки образуют избыточный Комплект.',cat:'сотка',test:v=>v.items.filter(x=>x.includes('Сотка')).length<2},
+ {id:'deleted',text:'Deleted Account обслуживается только после коллективного решения.',cat:'социальное',special:'think',test:v=>v.name!=='Deleted Account'},
+ {id:'noBottle',text:'Бутылка не является документом.',cat:'документ',test:v=>!v.items.includes('Бутылка')},
+ {id:'reverse',text:'Обратный Постук разрешён только носителям ДИБО.',cat:'постук',test:v=>!v.reversePostuk||v.dibo}
+];
+EXTRA_RULES.forEach(r=>{if(!RULE_POOL.some(x=>x.id===r.id))RULE_POOL.push(r)});
+['Удостоверение Апостола','Акт обратного Постука','Сертификат Коча','Талон на Сотку','Протокол Семь','Ведомость Габара','Квитанция Комплекта','Направление в Архив'].forEach(x=>{if(!DOC_KINDS.includes(x))DOC_KINDS.push(x)});
+['Архивариус Коча','Старший Постукиватель','Инспектор Комплекта','Ложный Ключник','Сотрудник Купола 7','Блинный технолог','Тень Габара','Носитель Сотки'].forEach(x=>{if(!NAMES.includes(x))NAMES.push(x)});
+const EXTRA_CRISES=[
+ {name:'АРХИВ ОБЪЯВИЛ СЕБЯ ГРАЖДАНИНОМ',effect(){state.teamSet--;state.postuk-=8;log('Архив требует паспорт Комплекта.','event')}},
+ {name:'КЛЮЧ ОТКРЫЛ НЕПРАВИЛЬНУЮ СМЕНУ',effect(){state.time=Math.max(30,state.time-45);state.money+=10;log('В учреждение проникло сорок пять секунд будущего.','event')}},
+ {name:'БЛИН ПОЛУЧИЛ УРОВЕНЬ ДОСТУПА 4',effect(){state.flags.authorizedPancake=1;state.postuk+=5;log('Блин временно признан сотрудником.','good')}},
+ {name:'ГАБАР ИЗМЕНИЛ МАСШТАБ СТОЛА',effect(){state.flags.gabarDesk=1;state.postuk-=12;log('Документы стали физически больше нормативного размера.','event')}}
+];
+EXTRA_CRISES.forEach(c=>{if(!CRISES.some(x=>x.name===c.name))CRISES.push(c)});
+
+let incidentTimer=null,incidentPending=null;
+function phaseIndex(){if(!state?.running)return 0;const p=(state.processed||0)/Math.max(1,state.totalQueue||1);let idx=0;PHASES.forEach((x,i)=>{if(p>=x.at)idx=i});return idx}
+function ensureV05UI(){
+ const obj=document.getElementById('objective');if(obj&&!document.getElementById('v05Phase')){
+  const box=document.createElement('div');box.id='v05Phase';box.innerHTML='<div class="phaseTrack" id="phaseTrack"></div><div><small>Командная слаженность</small><div class="teamwork"><div id="teamworkBar"></div></div></div><div class="v05Orders" id="v05Orders"></div>';obj.parentNode.insertBefore(box,obj.nextSibling)
+ }
+}
+function generateOrders(){
+ const pool=[
+  {id:'accuracy',text:'Завершить 5 правильных решений подряд',goal:5,metric:()=>state.bestCombo||0,reward:35},
+  {id:'archive',text:'Передать в архив 6 документов',goal:6,metric:()=>state.archive?.length||0,reward:25},
+  {id:'postuk',text:'Удержать Постук не ниже 45',goal:45,metric:()=>Math.round(state.postuk||0),reverse:true,reward:30},
+  {id:'ability',text:'Применить способности двух разных станций',goal:2,metric:()=>Object.keys(state.usedRoleAbilities||{}).length,reward:30},
+  {id:'compare',text:'Выполнить 4 сверки документов',goal:4,metric:()=>state.compareActions||0,reward:25},
+  {id:'incident',text:'Успешно закрыть 2 инцидента',goal:2,metric:()=>state.incidentsResolved||0,reward:40}
+ ];
+ state.orders=sample(pool,3);state.ordersPaid={}
+}
+function orderDone(o){const m=o.metric();return o.reverse?m>=o.goal:m>=o.goal}
+function renderV05(){
+ ensureV05UI();if(!state?.running)return;
+ const idx=phaseIndex();
+ document.getElementById('phaseTrack').innerHTML=PHASES.map((p,i)=>`<div class="phaseNode ${i<idx?'done':i===idx?'active':''}">${p.name}</div>`).join('');
+ const tw=Math.max(0,Math.min(100,state.teamwork||0));document.getElementById('teamworkValue').textContent=Math.round(tw);document.getElementById('teamworkBar').style.width=tw+'%';
+ document.getElementById('v05Orders').innerHTML=(state.orders||[]).map(o=>{const done=orderDone(o);if(done&&!state.ordersPaid[o.id]){state.ordersPaid[o.id]=1;state.money+=o.reward;log(`Директива выполнена: ${o.text}. +${o.reward}.`,'good')}return `<div class="v05Order ${done?'done':''}">${done?'✓':'…'} ${o.text} <b>${o.metric()}/${o.goal}</b></div>`}).join('');
+}
+function openIncident(name){
+ if(!state?.running||incidentPending)return;
+ incidentPending={name,opened:Date.now()};
+ document.getElementById('incidentTitle').textContent=name;
+ document.getElementById('incidentText').textContent='Выберите процедуру реагирования. Каждая сохраняет один ресурс и подвергает риску другой.';
+ document.getElementById('incidentOverlay').classList.remove('hidden');
+ clearTimeout(incidentTimer);incidentTimer=setTimeout(()=>resolveIncident('timeout'),12000)
+}
+function resolveIncident(kind){
+ if(!incidentPending)return;clearTimeout(incidentTimer);
+ const name=incidentPending.name;incidentPending=null;document.getElementById('incidentOverlay').classList.add('hidden');
+ let ok=false;
+ if(kind==='isolate'){state.money-=8;state.postuk+=4;state.teamwork+=7;ok=true;log(`Инцидент «${name}» изолирован процедурой.`,'good')}
+ else if(kind==='conceal'){state.money+=5;state.postuk-=10;state.hiddenCrisisCount=(state.hiddenCrisisCount||0)+1;ok=Math.random()>.45;log(ok?'Система приняла, что ничего не происходит.':'Скрытие инцидента обнаружено аудитом.',ok?'good':'badlog')}
+ else if(kind==='postuk'){state.postuk+=14;state.teamwork+=4;state.time=Math.max(0,state.time-12);ok=true;log('Аварийный Постук синхронизировал отдел.','good')}
+ else{state.errors++;state.postuk-=12;log('Инцидент оставлен без процедуры.','badlog')}
+ if(ok){state.incidentsResolved=(state.incidentsResolved||0)+1;state.teamwork=Math.min(100,(state.teamwork||0)+5)}else state.teamwork=Math.max(0,(state.teamwork||0)-8);
+ renderAll()
+}
+document.querySelectorAll('[data-response]').forEach(b=>b.onclick=()=>resolveIncident(b.dataset.response));
+
+const v05Start=start;start=function(){v05Start();if(!state?.running)return;state.version=V05_VERSION;state.teamwork=20;state.combo=0;state.bestCombo=0;state.compareActions=0;state.incidentsResolved=0;state.usedRoleAbilities={};state.lastPhase=0;generateOrders();ensureV05UI();renderAll();log('Протокол 0.5 активирован: фазовая смена и командные директивы.','story')};
+const v05Render=renderAll;renderAll=function(){v05Render();if(!state?.running)return;const idx=phaseIndex();if(idx>state.lastPhase){state.lastPhase=idx;log(`Фаза смены: ${PHASES[idx].name}.`,'event');if(idx===2)mutateRules(true);if(idx===3)openIncident('КРИЗИСНАЯ ФАЗА СМЕНЫ')}renderV05();updateQA()};
+const v05Resolve=resolve;resolve=function(cmd){if(!state?.running)return v05Resolve(cmd);const c0=state.correct||0,e0=state.errors||0;v05Resolve(cmd);const good=(state.correct||0)>c0,bad=(state.errors||0)>e0;if(good){state.combo=(state.combo||0)+1;state.bestCombo=Math.max(state.bestCombo||0,state.combo);state.teamwork=Math.min(100,(state.teamwork||0)+3)}else if(bad){state.combo=0;state.teamwork=Math.max(0,(state.teamwork||0)-7)}renderV05()};
+const v05Ability=useAbility;useAbility=function(role){const before=state?.abilityUses?.[role]||0;v05Ability(role);if(state?.running&&(state.abilityUses?.[role]||0)<before){state.usedRoleAbilities[role]=1;state.teamwork=Math.min(100,(state.teamwork||0)+4);renderV05()}};
+const v05Compare=compareDocs;compareDocs=function(docs){state.compareActions=(state.compareActions||0)+1;return v05Compare(docs)};
+const v05Crisis=triggerCrisis;triggerCrisis=function(){const before=state?.crises||0;v05Crisis();if(state?.running&&(state.crises||0)>before){const label=document.getElementById('crisisBanner')?.textContent||'ВНЕШТАТНЫЙ ИНЦИДЕНТ';setTimeout(()=>openIncident(label),250)}};
+const v05End=endShift;endShift=function(failed){if(state?.running){const completed=(state.orders||[]).filter(orderDone).length;state.money+=(completed*10);state.v05Summary={version:V05_VERSION,teamwork:Math.round(state.teamwork||0),bestCombo:state.bestCombo||0,ordersCompleted:completed,incidentsResolved:state.incidentsResolved||0,phase:PHASES[phaseIndex()].name}}return v05End(failed)};
+
+function qaData(){return {version:V05_VERSION,running:!!state?.running,seed:state?.seed||null,rules:state?.activeRules?.length||0,queue:state?.queue||0,processed:state?.processed||0,documents:state?.current?.docs?.length||0,history:state?.history?.length||0,teamwork:state?.teamwork||0,incidentPending:!!incidentPending,checks:{rulePool:RULE_POOL.length>=30,documentKinds:DOC_KINDS.length>=20,visitorNames:NAMES.length>=30,crises:CRISES.length>=14,stateIntegrity:!state?.running||Number.isFinite(state.postuk)&&Number.isFinite(state.money)&&Array.isArray(state.activeRules)}}}
+function updateQA(){const root=document.getElementById('qaRows');if(!root)return;const q=qaData();root.innerHTML=Object.entries(q.checks).map(([k,v])=>`<div class="qaRow"><span>${k}</span><b class="${v?'qaGood':'qaWarn'}">${v?'PASS':'CHECK'}</b></div>`).join('')+`<div class="qaRow"><span>Правил в пуле</span><b>${RULE_POOL.length}</b></div><div class="qaRow"><span>Документов</span><b>${DOC_KINDS.length}</b></div><div class="qaRow"><span>Кризисов</span><b>${CRISES.length}</b></div>`}
+document.getElementById('qaToggle').onclick=()=>{document.getElementById('qaPanel').classList.remove('hidden');updateQA()};document.getElementById('qaClose').onclick=()=>document.getElementById('qaPanel').classList.add('hidden');document.getElementById('qaExport').onclick=()=>{const blob=new Blob([JSON.stringify(qaData(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='VBMG_V05_QA.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+ensureV05UI();updateQA();
+})();
+/* ================= END VERSION 0.5 PATCH ================= */
+
+</script>
+</div>
+
+<div id="v04Toast" class="v04-toast"></div>
+<div id="campaignPanel" class="hidden">
+  <h2>Кампания учреждения</h2>
+  <div id="campaignBody"></div>
+  <button class="btn primary" id="closeCampaign">Закрыть</button>
+</div>
+<div id="researchPanel" class="hidden">
+  <h2>Отчёт тестовой сессии</h2>
+  <div id="researchBody"></div>
+  <button class="btn" id="exportResearch">Скачать JSON-отчёт</button>
+  <button class="btn primary" id="closeResearch">Закрыть</button>
+</div>
+
+<div id="incidentOverlay" class="incidentOverlay hidden"><div class="incidentCard"><h2 id="incidentTitle">Инцидент</h2><p id="incidentText"></p><div class="incidentChoices"><button class="incidentChoice" data-response="isolate">Изолировать</button><button class="incidentChoice" data-response="conceal">Ничего не происходит</button><button class="incidentChoice" data-response="postuk">Аварийный Постук</button></div><p class="v04-muted">Решение должно быть принято быстро. Бездействие считается провалом процедуры.</p></div></div>
+<button id="qaToggle" class="btn" style="position:fixed;right:12px;bottom:12px;z-index:36">QA</button>
+<div id="qaPanel" class="qaPanel hidden"><h3>Диагностика Prototype 0.5</h3><div id="qaRows"></div><button id="qaExport" class="btn">Экспорт QA JSON</button><button id="qaClose" class="btn primary">Закрыть</button></div>
+</body>
+</html>

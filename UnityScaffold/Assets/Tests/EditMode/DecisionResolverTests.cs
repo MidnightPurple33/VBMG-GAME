@@ -1,0 +1,4 @@
+using NUnit.Framework;
+using Vbmg.InSet.Core;
+using Vbmg.InSet.Gameplay;
+namespace Vbmg.InSet.Tests { public sealed class DecisionResolverTests { [Test] public void CorrectDecisionRewardsShift(){var s=new ShiftState();var r=new DecisionResolver().Resolve(DecisionType.Approve,DecisionType.Approve,s);Assert.That(r.Correct,Is.True);Assert.That(s.Correct,Is.EqualTo(1));Assert.That(s.Money,Is.EqualTo(10));} [Test] public void WrongDecisionDamagesPostuk(){var s=new ShiftState();new DecisionResolver().Resolve(DecisionType.Deny,DecisionType.Approve,s);Assert.That(s.Errors,Is.EqualTo(1));Assert.That(s.Postuk,Is.EqualTo(59));} } }

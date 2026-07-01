@@ -1,0 +1,3 @@
+using UnityEngine;
+using Vbmg.InSet.Core;
+namespace Vbmg.InSet.Gameplay { public sealed class PostukController:MonoBehaviour { [SerializeField] float passiveDrainPerMinute=2f; ShiftState state; public void Bind(ShiftState value)=>state=value; void Update(){ if(state==null)return; state.Postuk=Mathf.Clamp(state.Postuk-Mathf.RoundToInt(passiveDrainPerMinute*Time.deltaTime/60f),0,120); } public void Pulse(int amount){ if(state!=null)state.Postuk=Mathf.Clamp(state.Postuk+amount,0,120); } } }

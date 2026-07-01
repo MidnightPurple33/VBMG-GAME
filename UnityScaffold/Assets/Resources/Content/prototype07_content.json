@@ -1,0 +1,26 @@
+{
+  "version": "0.7",
+  "shift": {"durationSeconds": 900, "targetVisitors": 18, "startingPostuk": 72, "startingBudget": 300},
+  "roles": [
+    {"id":"administrator","ability":"freeze_rules","charges":2},
+    {"id":"complect_inspector","ability":"reveal_mismatch","charges":2},
+    {"id":"key_keeper","ability":"temporary_key","charges":2},
+    {"id":"dibo_operator","ability":"suppress_dibo","charges":2}
+  ],
+  "rules": [
+    {"id":"valid_document","priority":100,"text":"Документ обязан быть действительным"},
+    {"id":"complete_set","priority":90,"text":"Посетитель обязан быть в Комплекте"},
+    {"id":"key_required","priority":80,"text":"Допуск только На ключе"},
+    {"id":"dibo_forbidden","priority":70,"text":"ДИБО запрещён к приёму"},
+    {"id":"sotka_required","priority":60,"text":"Сотка обязательна"},
+    {"id":"red_forbidden","priority":50,"text":"Красные документы запрещены"},
+    {"id":"postuk_required","priority":40,"text":"Объект обязан издавать Постук"}
+  ],
+  "incidents": [
+    {"id":"lost_key","severity":2,"durationSeconds":40},
+    {"id":"dibo_vent","severity":3,"durationSeconds":35},
+    {"id":"glass_leak","severity":2,"durationSeconds":45},
+    {"id":"seven","severity":4,"durationSeconds":30}
+  ],
+  "visitorArchetypes": ["Гражданин 7","Курьер Стекломоя","Поставщик лопат","Сотрудник Купола","Deleted Account","Носитель ДИБО","Инспектор","Апостол"]
+}

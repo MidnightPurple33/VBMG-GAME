@@ -1,0 +1,16 @@
+{
+  "version": "0.6.0",
+  "rules": [
+    {"id":"valid_document","text":"Документ должен быть действительным.","priority":10},
+    {"id":"complete_set","text":"Посетитель обязан быть в Комплекте.","priority":20},
+    {"id":"key_required","text":"Доступ подтверждается Ключом.","priority":30},
+    {"id":"dibo_quarantine","text":"Носителя ДИБО отправить туда.","priority":40},
+    {"id":"plus_minus","text":"Одно несоответствие допустимо по форме Плюс-минус.","priority":5}
+  ],
+  "documents": [
+    {"id":"passport_set","name":"Паспорт Комплекта"},
+    {"id":"key_certificate","name":"Сертификат Ключа"},
+    {"id":"sotka_declaration","name":"Декларация Сотки"},
+    {"id":"dibo_license","name":"Лицензия ДИБО"}
+  ]
+}

@@ -1,0 +1,2 @@
+using UnityEngine;
+namespace Vbmg.InSet.Content { [CreateAssetMenu(menuName="VBMG/Document")] public sealed class DocumentDefinition:ScriptableObject { public string Id="document"; public string DisplayName="Документ"; public Sprite Icon; public bool CanGetWet=true; public bool CanBeForged=true; } }

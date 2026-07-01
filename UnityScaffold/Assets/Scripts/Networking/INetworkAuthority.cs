@@ -1,0 +1,1 @@
+namespace Vbmg.InSet.Networking { public interface INetworkAuthority { bool IsHost { get; } bool CanMutateState(ulong clientId); void BroadcastDecision(string visitorId,int decision); } }
