@@ -1,46 +1,24 @@
-# ВБ МГ: В комплекте — Prototype 0.9
+# ВБ МГ: В комплекте — Prototype 0.10
 
-Prototype 0.9 — Unity-ready архитектурный пакет с сетевым каркасом. Версия развивает 0.7: единый цикл смены, роли, правила, кризисы, аудит и host-authoritative модель дополнены transport layer, runtime-конфигом сети и моделью синхронизации ownership документов.
+Prototype 0.10 переводит проект от сетевого/service scaffold к первому Unity-oriented playable scene scaffold. Это всё ещё исходный пакет, а не готовая сборка.
 
-## Запуск
+## Новое в 0.10
 
-1. Открыть `UnityScaffold` в Unity LTS.
-2. Дождаться импорта пакетов.
-3. Выполнить `VBMG → Build Prototype 0.7 Scene` для текущей кодогенерируемой сцены 0.7.
-4. Открыть `Assets/Scenes/VBMG_Prototype_07.unity`.
-5. Запустить Play Mode.
+- `Prototype10ReceptionDeskBootstrap` — входная точка сцены приёмного пункта;
+- `Prototype10SceneBuilder` — Unity Editor builder для создания `Prototype10_ReceptionDesk.unity`;
+- `ReceptionDeskHudModel` — модель HUD без жёсткой зависимости от Canvas/TMP;
+- `PhysicalDocumentPrefabSpec` — спецификация физического документа;
+- `Prototype10SmokeTestDriver` — сервисный smoke-test core loop;
+- `Prototype10SmokeTests` — EditMode-тесты 0.10.
 
-## Новое в 0.9
+## Как проверить в Unity
 
-- `TransportKind.cs` — выбор transport backend;
-- `NetworkRuntimeConfig.cs` — настройки сети и ограничения MVP;
-- `TransportFactory.cs` — единая точка создания транспорта;
-- `UnityTransportAdapter.cs` — fail-fast placeholder под Unity Transport / Netcode;
-- `NetworkSessionBootstrap.cs` — старт host/client в Unity;
-- `NetworkedDocumentSync.cs` — ownership документов с защитой от stale sequence;
-- `Prototype08NetworkTests.cs` — EditMode-тесты сетевого каркаса.
-
-## Основные файлы 0.7, сохранённые в базе
-
-- `ShiftDirector.cs` — жизненный цикл смены;
-- `RuleDeck.cs` — активные правила;
-- `VisitorCaseFactory.cs` — воспроизводимые дела;
-- `IncidentDirector.cs` — кризисы;
-- `AuthoritativeShiftServer.cs` — серверная проверка команд;
-- `DocumentLockService.cs` — ownership документов;
-- `Prototype07Bootstrap.cs` — кодогенерируемая сцена;
-- `BALANCE_REPORT_07.json` — результаты 4000 симуляций.
+1. Открыть папку `UnityScaffold` в Unity LTS.
+2. Дождаться импорта.
+3. Выполнить меню `VBMG → Build Prototype 10 Reception Desk Scene`.
+4. Открыть `Assets/Scenes/Prototype10_ReceptionDesk.unity`.
+5. Запустить Play Mode и проверить console log `Prototype10_ReceptionDesk smoke core loop: PASS`.
 
 ## Честный статус
 
-Проект статически проверен, но не скомпилирован в Unity в текущей среде. ZIP является исходным Unity-ready пакетом, а не готовой Windows-игрой. Реальный сетевой backend, Windows build, Play Mode и Steam-интеграция не подтверждены.
-
-
-## Дополнительно в 0.9
-
-- `RoleAssignmentService` — назначение ролей и освобождение роли при disconnect;
-- `NetworkPlayerState` и `PlayerSpawnPoint` — подготовка player spawn;
-- `NetworkedDocumentTransformState` и `DocumentPhysicsAuthorityBridge` — host snapshots для будущей физической репликации документов;
-- `SessionAnalyticsRecorder` — локальный журнал событий смены;
-- `AccessibilitySettingsState` — state базовых настроек доступности;
-- `Prototype09SystemsTests` — проверки новых сервисов.
+Статическая структура проверена. Unity-компиляция, Play Mode, Windows build, реальный Canvas/TMP HUD и сетевой backend в этой среде не подтверждены.

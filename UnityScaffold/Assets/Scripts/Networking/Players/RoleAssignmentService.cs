@@ -49,6 +49,11 @@ namespace Vbmg.InSet.Networking.Players
             return true;
         }
 
+        public IReadOnlyList<NetworkPlayerState> Snapshot()
+        {
+            return new List<NetworkPlayerState>(players.Values);
+        }
+
         public NetworkPlayerState GetPlayer(string clientId)
         {
             if (!players.TryGetValue(clientId, out var player))

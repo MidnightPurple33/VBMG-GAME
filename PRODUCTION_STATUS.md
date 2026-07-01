@@ -1,16 +1,15 @@
-# Производственный статус 0.9
+# Производственный статус 0.10
 
-## Выполнено в 0.9
+## Выполнено в 0.10
 
-- принят пакет 0.8 как базовая версия;
-- добавлен слой player spawn / role assignment без зависимости от Unity scene;
-- добавлен state сетевого игрока и spawn point;
-- добавлена модель host-authoritative transform snapshot для физических документов;
-- добавлен bridge для отбрасывания устаревших document transform snapshots;
-- добавлен минимальный analytics recorder для событий смены;
-- добавлен state доступности для будущего меню настроек;
-- добавлены EditMode-тесты 0.9;
-- обновлены `VERSION.json`, `ARCHITECTURE_09.md`, `BACKLOG_10.md`.
+- принят пакет 0.9 как базовая версия;
+- добавлен первый Unity-oriented scaffold сцены `Prototype10_ReceptionDesk`;
+- добавлен Editor builder для генерации сцены внутри Unity;
+- добавлена HUD-state модель приёмного пункта;
+- добавлена валидируемая спецификация physical document prefab;
+- добавлен локальный smoke-test core loop: role assignment → document transform authority → HUD model;
+- добавлены EditMode-тесты 0.10;
+- обновлены `VERSION.json`, `ARCHITECTURE_10.md`, `BACKLOG_11.md`.
 
 ## Проверки в доступной среде
 
@@ -23,26 +22,27 @@
 ## Не подтверждено
 
 - Unity-компиляция;
+- запуск Editor menu builder;
+- создание реального `.unity` файла внутри Unity;
 - Play Mode;
 - Windows build;
-- реальный мультиплеер между процессами;
-- Unity Netcode/FishNet backend;
-- Rigidbody/Transform replication в реальной сцене;
+- Canvas/TMP HUD;
+- реальный сетевой backend;
 - Steam Networking / Steam lobby.
 
 ## Риски
 
-- сетевой риск остаётся высоким до подключения backend и Play Mode;
-- player spawn пока сервисный, без prefab lifecycle;
-- физические документы пока имеют snapshot-модель, но не связаны с Rigidbody;
-- аналитика пока in-memory, без записи файла;
+- Editor SceneBuilder должен быть проверен в Unity LTS;
+- `PhysicalDocument` в V09 компактный и требует расширения под полноценный интерактив;
+- HUD пока модельный, без Canvas/TMP;
+- smoke-test является сервисным, не Play Mode;
 - проект нельзя считать коммерчески готовым или готовым к демо без сборки и QA.
 
-## Следующий этап 0.10
+## Следующий этап 0.11
 
-- создать первую Play Mode сцену `Prototype10_ReceptionDesk`;
-- связать spawn/role assignment с Unity объектами;
-- добавить HUD Canvas/TMP;
-- добавить physical document prefab;
-- добавить smoke-test core loop;
+- открыть проект в Unity;
+- сгенерировать и сохранить сцену `Prototype10_ReceptionDesk`;
+- подключить Canvas/TMP HUD;
+- создать реальный prefab физического документа;
+- добавить первый interactable flow;
 - подготовить Windows Development Build после Unity-компиляции.
